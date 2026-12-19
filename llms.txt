@@ -1,0 +1,56 @@
+# Relevers
+
+> Relevers è una web app (PWA) per vedere in tempo reale dove c'è movimento a Torino, tra zone e locali, fare check-in, condividere il proprio mood e scoprire offerte della serata.
+
+## Informazioni principali
+
+- **Sito ufficiale:** https://relevers.app
+- **Città attiva:** Torino (Italia)
+- **Zone attive:** San Salvario, Vanchiglia, Centro, Millefonti
+- **Formato:** Web App progressiva (PWA) installabile direttamente da browser iOS e Android, senza passare dagli store.
+- **Lingua:** Italiano
+
+## Come funziona per gli utenti
+
+1. Apri Relevers dal browser (e volendo salvalo nella schermata Home del telefono).
+2. Scegli il mood o intenzione della serata (es. drink chill, ballare, live music, party).
+3. Consulta la mappa in tempo reale per vedere l'affluenza delle zone e dei locali di Torino e le emoji degli altri utenti con la stessa intenzione.
+4. Quando arrivi, fai check-in nella zona o nel locale.
+5. Invia un feedback veloce sull'affluenza (tanta o poca gente) per aiutare chi sta decidendo dove andare.
+6. A fine serata fai il check-out finale per chiudere la presenza.
+
+## Sistema Sparks (punti)
+
+Gli Sparks sono punti di partecipazione guadagnati usando l'app. Non sono denaro e non sostituiscono pagamenti in euro.
+
+- **Check-in zona o locale:** +15 Sparks (massimo 45 Sparks al giorno dai check-in).
+- **Feedback sull'affluenza:** +5 Sparks (massimo 20 Sparks al giorno).
+- **Check-out finale di zona:** +20 Sparks (1 volta al giorno, solo dopo almeno 30 minuti dall'ultimo check-in).
+- **Mover (inviti QR):** chi fa scannerizzare il proprio QR ottiene il 33% degli Sparks guadagnati dall'invitato sul check-in (esempio: 15 Sparks all'invitato, 5 Sparks al Mover). Il collegamento dura per la serata (fino a 2 check-in entro 90 minuti).
+
+## Offerte nei locali
+
+I locali partner possono pubblicare offerte e vantaggi sbloccabili gratuitamente (0 Sparks) oppure tramite Sparks, anche con numero massimo di posti disponibili (ad esempio solo per i primi 30 utenti).
+
+## Per i locali partner
+
+Relevers offre ai locali di Torino:
+- Visibilità sulla mappa in base all'affluenza e al mood della serata.
+- Gestione delle offerte lampo con limite di persone riscattabili.
+- Sussurri (notifiche push mirate) per avvisare gli utenti in zona o con un determinato mood.
+- Statistiche su check-in e serate.
+
+## Documentazione e pagine
+
+- [Home page](https://relevers.app/)
+- [Come si usa](https://relevers.app/#come-si-usa)
+- [Per i locali](https://relevers.app/#locali)
+- [Sistema Sparks](https://relevers.app/#sparks)
+- [Mover](https://relevers.app/#mover)
+- [FAQ](https://relevers.app/#faq)
+- [Privacy Policy](https://relevers.app/privacy.html)
+- [Termini d'uso](https://relevers.app/termini.html)
+
+## Contatti
+
+- Email generale e partner: info@relevers.app

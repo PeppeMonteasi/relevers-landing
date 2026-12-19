@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relevers — Dove c'è gente stasera a Torino</title>
+  <meta name="description" content="Relevers ti mostra in tempo reale dove si muove Torino: zone, locali, check-in, Sparks e offerte della serata. Funziona dal browser su iOS e Android." />
+  <link rel="canonical" href="https://relevers.app/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Relevers" />
+  <meta property="og:title" content="Relevers — Dove c'è gente stasera a Torino" />
+  <meta property="og:description" content="Vedi l'affluenza reale di zone e locali a Torino, fai check-in, guadagna Sparks e sblocca offerte. Nessuno store richiesto." />
+  <meta property="og:url" content="https://relevers.app/" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Relevers — Dove c'è gente stasera a Torino" />
+  <meta name="twitter:description" content="Web app per capire dove si muove Torino in tempo reale, tra zone, locali e offerte." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/styles.css" />
+
+  <!-- Structured Data for Search Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Relevers",
+        "url": "https://relevers.app",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "iOS, Android, Web",
+        "inLanguage": "it-IT",
+        "description": "Web app per vedere in tempo reale l'affluenza delle zone e dei locali di Torino, fare check-in, guadagnare punti Sparks e trovare offerte della serata.",
+        "areaServed": {
+          "@type": "City",
+          "name": "Torino"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Devo scaricare Relevers da App Store o Play Store?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Relevers è una web app: la apri dal browser e puoi aggiungerla alla schermata Home del telefono per usarla come un'app normale e ricevere notifiche."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Gli Sparks sono soldi veri?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Gli Sparks sono punti che guadagni usando l'app (check-in, feedback sull'affluenza, check-out finale e inviti Mover). Puoi usarli per sbloccare offerte messe a disposizione nei locali partner."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Si vede la mia posizione esatta sulla mappa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Sulla mappa non viene mostrato l'indirizzo preciso né il tuo nome: compaiono solo i conteggi aggregati e l'emoji del mood scelto nella zona in cui hai fatto check-in."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#contenuto" class="skip-link">Salta al contenuto</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="Relevers home">
+        <img src="/favicon.svg" alt="" class="brand-mark" width="28" height="28" />
+        <span>relevers</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigazione principale">
+        <a href="#come-si-usa">Come si usa</a>
+        <a href="#sparks">Sparks</a>
+        <a href="#mover">Mover</a>
+        <a href="#locali">Per i locali</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Aggiorna href con l'URL effettivo della PWA quando colleghi l'hosting -->
+        <a href="https://relevers.app" class="btn btn-primary btn-sm header-cta">Apri l'app</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="main-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-meta">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="mono-label">Torino · 4 zone attive</span>
+          </div>
+          <h1>Guarda dove c'è gente <span>stasera</span>, prima di uscire.</h1>
+          <p class="hero-lead">
+            Relevers ti fa vedere in tempo reale come si stanno muovendo le zone e i locali di Torino, senza dover scrollare venti storie per capire dove andare.
+          </p>
+          <div class="hero-cta">
+            <a href="https://relevers.app" class="btn btn-primary">Apri la web app</a>
+            <a href="#come-si-usa" class="btn btn-secondary">Come si usa</a>
+          </div>
+          <p class="hero-note">Funziona dal browser su iOS e Android. Niente download dagli store.</p>
+        </div>
+
+        <aside class="city-board" aria-label="Zone attive a Torino">
+          <div class="city-board-head">
+            <span class="mono-label">Zone coperte</span>
+            <span class="mono-label">TO</span>
+          </div>
+          <ul class="zone-list">
+            <li class="zone-row">
+              <div>
+                <div class="zone-name">San Salvario</div>
+                <div class="zone-sub">Drink, cocktail bar, club</div>
+              </div>
+              <span class="zone-tag">Attiva</span>
+            </li>
+            <li class="zone-row">
+              <div>
+                <div class="zone-name">Vanchiglia</div>
+                <div class="zone-sub">Birre, piazze, live</div>
+              </div>
+              <span class="zone-tag">Attiva</span>
+            </li>
+            <li class="zone-row">
+              <div>
+                <div class="zone-name">Centro</div>
+                <div class="zone-sub">Aperitivi, serate, eventi</div>
+              </div>
+              <span class="zone-tag">Attiva</span>
+            </li>
+            <li class="zone-row">
+              <div>
+                <div class="zone-name">Millefonti</div>
+                <div class="zone-sub">Chill, zona La Spezia</div>
+              </div>
+              <span class="zone-tag">Nuova</span>
+            </li>
+          </ul>
+          <div class="city-board-foot">
+            I dati di affluenza live si aggiornano dentro la web app tramite check-in e feedback della community.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Due percorsi -->
+    <section class="section" id="locali">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-label">Per chi è</span>
+          <h2>Due modi di usarla, stessa città.</h2>
+          <p>Che tu stia decidendo dove passare la serata o gestisca un locale a Torino, tutto passa dalla stessa mappa.</p>
+        </div>
+
+        <div class="split-grid">
+          <article class="panel">
+            <span class="panel-eyebrow">Per chi esce</span>
+            <h3>Trova la serata giusta senza girare a vuoto</h3>
+            <p>Apri la mappa, filtra per il tuo mood e vedi subito quali zone sono calme, vivaci o piene.</p>
+            <ul class="plain-list">
+              <li>Emoji degli altri utenti che condividono la tua stessa intenzione in zona.</li>
+              <li>Check-in rapidi in zona o dentro al locale per guadagnare Sparks.</li>
+              <li>Offerte nei locali partner, anche gratuite o sbloccabili con Sparks.</li>
+              <li>Sussurri: avvisi mirati sulla tua zona o sul tuo mood.</li>
+            </ul>
+            <div class="panel-footer">
+              <a href="https://relevers.app" class="btn btn-primary btn-sm">Vai all'app</a>
+            </div>
+          </article>
+
+          <article class="panel">
+            <span class="panel-eyebrow neutral">Per i locali</span>
+            <h3>Fai sapere alla città che il locale è vivo</h3>
+            <p>Niente post da spingere a caso: pubblichi offerte chiare con un numero massimo di persone e raggiungi chi è già fuori in zona.</p>
+            <ul class="plain-list">
+              <li>Offerte lampo con tetto ingressi (es. solo per i primi 30 che arrivano).</li>
+              <li>Sussurri inviati a chi si trova vicino o cerca il tuo tipo di serata.</li>
+              <li>Presenze in tempo reale e riepilogo serate dalla dashboard dedicata.</li>
+              <li>Supporto diretto su Torino per configurare il locale.</li>
+            </ul>
+            <div class="panel-footer">
+              <a href="mailto:info@relevers.app?subject=Relevers%20per%20il%20mio%20locale" class="btn btn-secondary btn-sm">Scrivi per entrare</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Come si usa -->
+    <section class="section" id="come-si-usa">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-label">Guida rapida</span>
+          <h2>Come si usa Relevers, passo per passo.</h2>
+          <p>Ci vogliono meno di trenta secondi dal primo accesso a quando vedi cosa succede intorno a te.</p>
+        </div>
+
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-num">01</span>
+            <div class="step-body">
+              <h3>Apri l'app e crea l'account</h3>
+              <p>Registrati con email e conferma l'account dal link ricevuto, oppure accedi rapidamente. Puoi impostare la tua emoji e il nome con cui vuoi apparire.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">02</span>
+            <div class="step-body">
+              <h3>Scegli il tuo mood della serata</h3>
+              <p>Drink chill, party, live music, electronic: imposta la tua intenzione anche prima di fare check-in, così vedi subito le persone e i sussurri in linea con te.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">03</span>
+            <div class="step-body">
+              <h3>Guarda la mappa e fai check-in</h3>
+              <p>Clicca su una zona per vedere l'affluenza e le emoji presenti. Quando arrivi nella zona o nel locale, fai check-in per entrare nel conteggio e raccogliere Sparks.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">04</span>
+            <div class="step-body">
+              <h3>Segnala com'è la situazione e controlla le offerte</h3>
+              <p>Lascia un feedback veloce (poca o tanta gente) per aiutare chi deve ancora decidere. Nella scheda del locale trovi eventuali offerte attive con i posti ancora disponibili.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">05</span>
+            <div class="step-body">
+              <h3>Fai check-out quando finisci la serata</h3>
+              <p>Se cambi zona basta un nuovo check-in (ti sposta in automatico). Quando torni a casa, usa il check-out finale dopo almeno 30 minuti per chiudere la presenza e ottenere il bonus.</p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Installazione PWA -->
+        <div class="install-box" id="installa">
+          <div class="install-head">
+            <h3>Come aggiungerla alla Home del telefono</h3>
+            <div class="tab-group" role="tablist" aria-label="Sistema operativo">
+              <button class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="panel-ios" data-tab-target="panel-ios">iPhone (iOS)</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-android" data-tab-target="panel-android">Android</button>
+            </div>
+          </div>
+
+          <div class="install-panel" id="panel-ios" role="tabpanel">
+            <ol class="install-steps">
+              <li>Apri Relevers con <strong>Safari</strong> (non da browser interni di Instagram o Telegram).</li>
+              <li>Tocca l'icona <strong>Condividi</strong> in basso (il quadrato con la freccia verso l'alto).</li>
+              <li>Scorri il menu e seleziona <strong>Aggiungi alla schermata Home</strong>.</li>
+              <li>Apri l'icona appena creata e attiva le <strong>notifiche</strong> per ricevere i sussurri della serata.</li>
+            </ol>
+          </div>
+
+          <div class="install-panel" id="panel-android" role="tabpanel" hidden>
+            <ol class="install-steps">
+              <li>Apri Relevers con <strong>Chrome</strong>.</li>
+              <li>Tocca il menu con i <strong>tre puntini</strong> in alto a destra.</li>
+              <li>Seleziona <strong>Aggiungi a schermata Home</strong> o <strong>Installa app</strong>.</li>
+              <li>Conferma e accetta le <strong>notifiche</strong> al primo avvio per non perderti le offerte lampo.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sparks -->
+    <section class="section" id="sparks">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-label">Regole chiare</span>
+          <h2>Come si guadagnano gli Sparks.</h2>
+          <p>Gli Sparks sono punti che raccontano quanto partecipi alla serata. Non sono denaro e servono a sbloccare vantaggi e offerte nei locali convenzionati.</p>
+        </div>
+
+        <div class="sparks-table-wrap">
+          <table class="sparks-table">
+            <thead>
+              <tr>
+                <th>Azione</th>
+                <th>Sparks</th>
+                <th>Limite</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Check-in in zona o locale</td>
+                <td class="sparks-val">+15</td>
+                <td>Fino a 45 Sparks al giorno</td>
+              </tr>
+              <tr>
+                <td>Feedback affluenza (tanta / poca gente)</td>
+                <td class="sparks-val">+5</td>
+                <td>Fino a 20 Sparks al giorno</td>
+              </tr>
+              <tr>
+                <td>Check-out finale di zona</td>
+                <td class="sparks-val">+20</td>
+                <td>1 volta al giorno, dopo almeno 30 minuti</td>
+              </tr>
+              <tr>
+                <td>Mover (invito tramite QR)</td>
+                <td class="sparks-val">33%</td>
+                <td>Sugli Sparks guadagnati dall'invitato al check-in</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="sparks-note">
+          Alcune offerte dei locali sono gratuite (0 Sparks) con un limite di posti (ad esempio i primi 30 che arrivano); altre si sbloccano usando gli Sparks accumulati.
+        </p>
+      </div>
+    </section>
+
+    <!-- Mover -->
+    <section class="section" id="mover">
+      <div class="container mover-grid">
+        <div class="section-header" style="margin-bottom: 0;">
+          <span class="mono-label">Mover</span>
+          <h2>Porti il gruppo, prendi la tua parte.</h2>
+          <p style="margin-bottom: 16px;">
+            Se hai un check-in attivo nella zona, puoi mostrare il tuo QR personale come Mover. Chi lo scannerizza eredita la tua stessa posizione (e l'eventuale mood) e rimane collegato per i prossimi check-in della serata.
+          </p>
+          <p>
+            Il collegamento scade da solo: non resti agganciato agli amici nei giorni successivi.
+          </p>
+        </div>
+
+        <div class="mover-example" aria-label="Esempio rapido Mover">
+          <div class="mono-label" style="margin-bottom: 10px;">Esempio pratico</div>
+          <div class="mover-example-row">
+            <span>Il tuo amico fa check-in</span>
+            <strong>+15 Sparks</strong>
+          </div>
+          <div class="mover-example-row">
+            <span>Tu come Mover (33%)</span>
+            <strong>+5 Sparks</strong>
+          </div>
+          <div class="mover-example-row">
+            <span>Se aveva già fatto check-in</span>
+            <strong>0 Sparks</strong>
+          </div>
+          <div class="mover-example-row">
+            <span>Durata del collegamento</span>
+            <strong>2 check-in / 90 min</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-label">Domande frequenti</span>
+          <h2>Prima di iniziare.</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-1">
+              <span>Devo scaricarla da App Store o Google Play?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-1" hidden>
+              No. Relevers funziona come web app direttamente dal browser. Puoi aggiungerla alla schermata Home in pochi secondi seguendo la guida qui sopra per averla come un'app normale.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-2">
+              <span>Gli Sparks valgono soldi o cashback?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-2" hidden>
+              No. Gli Sparks sono punti che accumuli partecipando (check-in, feedback, check-out e Mover). Servono a sbloccare offerte o drink messi a disposizione dentro l'app, ma non vengono convertiti in denaro.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-3">
+              <span>Gli altri vedono la mia posizione GPS esatta?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-3" hidden>
+              No. La mappa mostra i conteggi per zona e le emoji del mood selezionato, non le coordinate personali degli utenti né i loro dati sensibili.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-4">
+              <span>Perché non mi arrivano le notifiche (Sussurri)?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-4" hidden>
+              Su iPhone le notifiche web funzionano solo dopo aver aggiunto Relevers alla schermata Home da Safari. Controlla inoltre di avere concesso il permesso notifiche nelle impostazioni del telefono e del browser.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-5">
+              <span>Ho un locale a Torino: come posso comparire su Relevers?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-5" hidden>
+              Scrivici a info@relevers.app indicando il nome del locale e la zona. Configuriamo insieme il profilo, le offerte e l'accesso ai sussurri.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="brand">
+          <img src="/favicon.svg" alt="" class="brand-mark" width="24" height="24" />
+          <span>relevers</span>
+        </a>
+        <span class="footer-tagline">People first. Places later. · Torino</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="#come-si-usa">Come si usa</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/termini.html">Termini</a>
+        <a href="/llms.txt">Info per bot (llms.txt)</a>
+        <a href="mailto:info@relevers.app">info@relevers.app</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>
