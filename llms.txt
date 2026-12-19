@@ -6,6 +6,7 @@
 
 - **Sito ufficiale:** https://relevers.app
 - **Città attiva:** Torino (Italia)
+- **Portale locali partner:** https://business.relevers.app
 - **Zone attive:** San Salvario, Vanchiglia, Centro, Millefonti
 - **Formato:** Web App progressiva (PWA) installabile direttamente da browser iOS e Android, senza passare dagli store.
 - **Lingua:** Italiano
@@ -35,6 +36,7 @@ I locali partner possono pubblicare offerte e vantaggi sbloccabili gratuitamente
 ## Per i locali partner
 
 Relevers offre ai locali di Torino:
+- Gestione autonoma tramite il portale **https://business.relevers.app** (non serve scrivere email).
 - Visibilità sulla mappa in base all'affluenza e al mood della serata.
 - Gestione delle offerte lampo con limite di persone riscattabili.
 - Sussurri (notifiche push mirate) per avvisare gli utenti in zona o con un determinato mood.

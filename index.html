@@ -27,6 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="/styles.css" />
 
   <!-- Structured Data for Search Engines -->
@@ -174,6 +175,69 @@
       </div>
     </section>
 
+    <!-- Mappa interattiva di esempio -->
+    <section class="section" id="mappa-esempio">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-label">Anteprima mappa · dati di esempio</span>
+          <h2>Come appare Torino dentro Relevers.</h2>
+          <p>Clicca una zona sulla mappa o nell'elenco per vedere un esempio di stato della serata e delle emoji dei mood presenti.</p>
+        </div>
+
+        <div class="map-demo-grid">
+          <div class="map-frame">
+            <div id="torino-map" class="torino-map" role="region" aria-label="Mappa interattiva di esempio di Torino"></div>
+            <div class="map-legend">
+              <span><i class="legend-dot" style="background:#3cb371"></i>Molto attiva</span>
+              <span><i class="legend-dot" style="background:#e5a93c"></i>Vivace</span>
+              <span><i class="legend-dot" style="background:#e63956"></i>Piena</span>
+              <span><i class="legend-dot" style="background:#64748b"></i>Calma</span>
+            </div>
+          </div>
+
+          <aside class="map-sidebar" aria-label="Selettore zone di esempio">
+            <div class="map-zone-buttons" id="map-zone-buttons">
+              <button type="button" class="map-zone-btn active" data-zone="san_salvario">
+                <span>San Salvario</span>
+                <span class="mono-label">Esempio · 42</span>
+              </button>
+              <button type="button" class="map-zone-btn" data-zone="vanchiglia">
+                <span>Vanchiglia</span>
+                <span class="mono-label">Esempio · 29</span>
+              </button>
+              <button type="button" class="map-zone-btn" data-zone="centro">
+                <span>Centro</span>
+                <span class="mono-label">Esempio · 35</span>
+              </button>
+              <button type="button" class="map-zone-btn" data-zone="millefonti">
+                <span>Millefonti</span>
+                <span class="mono-label">Esempio · 12</span>
+              </button>
+            </div>
+
+            <div class="map-detail-card" id="map-detail-card">
+              <div class="map-detail-head">
+                <h3 id="map-detail-name">San Salvario</h3>
+                <span class="zone-tag" id="map-detail-status">Vivace</span>
+              </div>
+              <p class="map-detail-desc" id="map-detail-desc">Cocktail bar e serate tra via Madama Cristina e Largo Saluzzo.</p>
+              <div class="map-detail-meta">
+                <div>
+                  <span class="mono-label">Persone (esempio)</span>
+                  <strong id="map-detail-count">42</strong>
+                </div>
+                <div>
+                  <span class="mono-label">Emoji in zona</span>
+                  <strong id="map-detail-emojis">🍸 🔥 🎶 ✨</strong>
+                </div>
+              </div>
+              <a href="https://relevers.app" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 4px;">Vedi dati live in app</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- Due percorsi -->
     <section class="section" id="locali">
       <div class="container">
@@ -210,7 +274,7 @@
               <li>Supporto diretto su Torino per configurare il locale.</li>
             </ul>
             <div class="panel-footer">
-              <a href="mailto:info@relevers.app?subject=Relevers%20per%20il%20mio%20locale" class="btn btn-secondary btn-sm">Scrivi per entrare</a>
+              <a href="https://business.relevers.app" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Accedi a business.relevers.app</a>
             </div>
           </article>
         </div>
@@ -435,7 +499,7 @@
               <span class="faq-plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" id="faq-5" hidden>
-              Scrivici a info@relevers.app indicando il nome del locale e la zona. Configuriamo insieme il profilo, le offerte e l'accesso ai sussurri.
+              Non serve scrivere email: accedi direttamente al portale dedicato ai partner su <a href="https://business.relevers.app" target="_blank" rel="noopener" style="text-decoration: underline; color: var(--ink);">business.relevers.app</a> per configurare il locale, le offerte e i sussurri.
             </div>
           </div>
         </div>
@@ -458,11 +522,13 @@
         <a href="/privacy.html">Privacy</a>
         <a href="/termini.html">Termini</a>
         <a href="/llms.txt">Info per bot (llms.txt)</a>
+        <a href="https://business.relevers.app" target="_blank" rel="noopener">Per i locali</a>
         <a href="mailto:info@relevers.app">info@relevers.app</a>
       </div>
     </div>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
   <script src="/script.js" defer></script>
 </body>
 </html>
